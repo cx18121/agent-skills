@@ -1,68 +1,40 @@
 ---
 name: research
-description: Source-grounded web research for multi-source comparisons, landscape surveys, academic, company, or market research, and decisions that depend on current external evidence. Simple lookups and known-URL reading use ordinary web tools.
-compatibility: Requires pi-web-access tools and the deferred Exa MCP server via tool_search.
+description: Research a topic, check prior art or papers, see what others are doing, compare options or companies, or gather external evidence for a decision. Use for any non-trivial web research; skip only for known-URL reads or single-fact lookups.
+compatibility: Uses Exa MCP tools and pi-web-access tools.
 ---
 
 # Research
 
 Own the evidence, not the deliverable. The user's request or another active workflow owns the output format.
 
-Before substantive research, state the question and evidence approach in one or two lines, then proceed without waiting. Scale the work to uncertainty, consequence, and what the answer will decide.
+Before substantive research, state the question and route in one or two lines, then proceed without waiting.
 
 ## Route
 
-Choose the narrowest path that can answer the question.
+Select the first matching path.
 
-- Use `fetch_content` for known URLs, whole-page reading, and pasted-link batches.
-- For a current third-party contract, load `read-the-damn-docs` and follow its evidence order.
-- Use `web_search` for broad current coverage, ordinary external research, and search-grounded synthesis.
-- Use Exa MCP basic search for semantic discovery, unfamiliar landscapes, niche sources, similar systems, papers, company or market discovery, implementation examples, and finding the right vocabulary.
-- Use Exa MCP advanced search when the task benefits from publication, company, people, news, personal-site, or financial-report categories; precise domain or date filters; freshness controls; focused highlights; or subpage discovery.
-- Use Exa MCP Agent when the work is genuinely multi-hop, needs deep research, requires structured output, enrichment, or list building, or would otherwise need several dependent searches and synthesis passes.
-- Use `source_check` and direct source passages for mutable, disputed, surprising, or consequential claims.
+- **Known URLs.** Read with `fetch_content` (HTTP with Firecrawl fallback), or load `mcp__exa__web_fetch_exa` via `tool_search` for batch Exa extraction.
+- **Third-party library, API, SDK, or CLI contract.** Load `read-the-damn-docs` and follow its evidence order.
+- **Multi-hop research, prior-art or literature surveys, landscape comparisons, list building, or entity enrichment.** Start with `mcp__exa__agent_run` and pass the full brief (question, scope, criteria, required evidence) instead of hand-running sequential searches.
+- **Filtered discovery (date windows, domains, focused highlights, freshness bounds, subpages).** Use `mcp__exa__web_search_advanced_exa`.
+- **Single-angle semantic discovery.** Use `mcp__exa__web_search_exa` with a natural-language `query` and an explicit `objective` stating what to rank first, what to exclude, and what facts to pull.
+- **Cross-engine check or quick lookup.** Use `web_search`. On non-OpenAI models `web_search` already calls basic Exa, so set an explicit alternate provider when cross-engine diversity matters.
+- **Disputed, surprising, or decision-critical claims.** Verify with `source_check` (`fetchContent: true`) or direct primary-source reads.
 
-Use both broad `web_search` and Exa when source diversity could change the conclusion. Use Exa Agent only when its delegated research loop earns the added latency.
+## Exa gotchas
 
-## Exa through MCP
+Tool schemas carry parameter names; these are the non-obvious rules they omit or contradict.
 
-Exa tools are registered as deferred native MCP tools under `mcp__exa`. Load them with `tool_search` when needed. Use only:
+- **`mcp__exa__web_search_advanced_exa` payload cap.** Always enable highlights (`enableHighlights: true`) and bound `highlightsMaxCharacters` (`1500` to `3000`). Leaving text, highlights, and summary all unset returns full page text (140k+ chars in live tests). Add `textMaxCharacters` only when full page structure is required.
+- **Legacy search filters.** Describe the target page type in the query ("peer-reviewed papers", "10-K filings") instead of using legacy `category` filters. Use `startPublishedDate`/`endPublishedDate` for publication dates and `maxAgeHours` (`0` for live, positive integer hours for bounded cache) for freshness.
+- **Primary-source boost.** For questions settled by an official page (regulations, filings, clinical guidelines, agency stats), start the query with `Prefer a specific primary or official answer page.` Omit that prefix on how-to, product, local, or quick-fact queries.
+- **`mcp__exa__agent_run` effort and cost.** The schema defaults to `low`; choose deliberately: `low` ($0.025) for narrow checks, `medium` ($0.10) as the default for standard research, `high` ($0.50) or `xhigh` ($1.00) for thorough prior-art sweeps with strict citations, `auto` (metered, $5 default cap) for open-ended list building, and `ultra` ($20 cap) only for exhaustive sweeps. Set `budget.maxCostDollars` on metered runs.
+- **Exa Connect (`dataSources`).** Attaching a partner makes it optional; name that partner's expected data explicitly in `query` or `outputSchema` so the agent calls it. `polymarket` and `macrobond` are free; other partners add per-call or per-credit fees.
+- **Verify agent output.** Treat `agent_run` findings and field-level grounding as leads; verify decision-driving or time-sensitive claims against the underlying primary page.
 
-- `mcp__exa__web_search_exa`
-- `mcp__exa__web_search_advanced_exa`
-- `mcp__exa__web_fetch_exa`
-- `mcp__exa__agent_run`
+## Evidence and completion
 
-Load the tool schema through `tool_search` before the first call. Exa owns those schemas, so this skill does not restate their parameters.
-
-For advanced search, bound the result count and extracted content. When the described schema exposes `textMaxCharacters` and `highlightsMaxCharacters`, set both; start with 1,000 to 3,000 characters per result. Prefer focused highlights over full text and increase the bounds only when the first result is insufficient. In live testing, three unbounded results produced more than 140,000 characters.
-
-For Exa Agent, choose effort adaptively. Use low effort for bounded tasks, medium for normal substantive research, and higher effort only when completeness is worth the additional time. Treat Agent output and field-level grounding as evidence to inspect, not a final verification result.
-
-## Discover
-
-Split a broad question into distinct search angles only when one query cannot cover it. Vary the question, source type, or opposing hypothesis instead of paraphrasing one query. Prefer primary-source domains when the source class is known.
-
-Treat search summaries and generated structured output as leads. Evidence comes from the underlying sources.
-
-## Read
-
-Read the strongest sources bearing on each material part of the question. Prefer primary documentation, source code, changelogs, papers, standards, filings, and first-party statements for factual claims. Use independent analysis for comparisons, adoption, criticism, and real-world outcomes.
-
-Use `get_search_content` with `findText` for relevant passages in stored results. Use `fetch_content` or Exa fetch when a selected source needs direct inspection. Trace consequential secondary claims back to their original source.
-
-Keep different publishers, organizations, studies, actors, and repeated reports of one event separate. Same-publisher repetition is one source, not corroboration.
-
-## Verify
-
-For every decision-driving claim, identify the supporting or contradicting passage and its publication date when freshness matters. Search for evidence that would falsify the emerging conclusion. Separate observed facts from inference and unresolved uncertainty.
-
-Use `source_check` with fetched content when exact passage-level support matters. Verify stale or time-sensitive details outside Exa deep or Agent output before relying on them.
-
-## Stop
-
-Stop when every material part of the answer has direct support, meaningful disagreement has been addressed, and another search is unlikely to change the conclusion. Source counts are evidence diagnostics, not quotas.
-
-## Hand off evidence
-
-Supply the gathered evidence, citations, disagreements, and limits in the shape required by the active deliverable. Research can feed a normal answer, report, HTML explainer, implementation, or other artifact without imposing research-specific presentation.
+1. **Corroborate independently.** Keep distinct publishers, studies, and syndicated repeats separate; same-source repetition is one source. Trace secondary claims to their primary document (docs, source code, changelogs, papers, filings).
+2. **Search for counter-evidence.** Run at least one angle that would falsify or narrow the emerging conclusion when the answer drives a consequential choice.
+3. **Completion check.** Stop once every material part of the answer has a direct primary source with publication or commit date (when freshness matters), meaningful disagreement is surfaced, observed facts are separated from inference, and another search is unlikely to change the decision. Hand off the evidence in the shape the active deliverable expects.
