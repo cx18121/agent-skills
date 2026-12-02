@@ -23,9 +23,9 @@ Give the child everything it cannot recover from the sources:
 - Project rules or the paths that hold them, because children do not inherit them.
 - Its authority. Review and investigation children are read only.
 
-Ask it to challenge the premise as well as the implementation, including whether a simpler direction would serve better or whether the change could make the result worse.
+Ask it to challenge the premise as well as the implementation, including whether a simpler direction would serve better or whether the change could make the result worse. Never narrow the brief to code bugs or implementation checks alone. Always point to the motivating baseline or measured evidence so the reviewer can judge whether each piece addresses an observed failure or could degrade an already working capability.
 
-For a plan challenge or change review, use the `reviewer` agent template and give it the goal, the acceptance check, and the plan or change location. Run one review and, after fixes, one re-review. If the re-review still asks for changes, decide yourself and report what remains.
+For a plan challenge or change review, use the `reviewer` agent template and give it the goal, the acceptance check, and the plan or change location. Before building or paying for a multi-step experiment, data pipeline, or training run, run a plan-level review first (`proceed`, `shrink`, or `cut`) rather than only reviewing code after it is written. Run one review and, after fixes, one re-review. If the re-review still asks for changes, decide yourself and report what remains.
 
 ## Choose the model
 
