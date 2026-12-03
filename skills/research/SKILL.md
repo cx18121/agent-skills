@@ -1,6 +1,6 @@
 ---
 name: research
-description: Research a topic, check prior art or papers, see what others are doing, compare options or companies, or gather external evidence for a decision. Use for any non-trivial web research; skip only for known-URL reads or single-fact lookups.
+description: Research a topic, survey prior art or papers, compare options or companies, or gather external evidence for a decision. Skip for known-URL reads or single-fact lookups.
 compatibility: Uses Exa MCP tools and pi-web-access tools.
 ---
 
@@ -16,9 +16,8 @@ Select the first matching path.
 
 - **Known URLs.** Read with `fetch_content` (HTTP with Firecrawl fallback), or load `mcp__exa__web_fetch_exa` via `tool_search` for batch Exa extraction.
 - **Third-party library, API, SDK, or CLI contract.** Load `read-the-damn-docs` and follow its evidence order.
-- **Multi-hop research, prior-art or literature surveys, landscape comparisons, list building, or entity enrichment.** Start with `mcp__exa__agent_run` and pass the full brief (question, scope, criteria, required evidence) instead of hand-running sequential searches.
-- **Filtered discovery (date windows, domains, focused highlights, freshness bounds, subpages).** Use `mcp__exa__web_search_advanced_exa`.
-- **Single-angle semantic discovery.** Use `mcp__exa__web_search_exa` with a natural-language `query` and an explicit `objective` stating what to rank first, what to exclude, and what facts to pull.
+- **Focused research, comparisons, or discovery (default).** Use `mcp__exa__web_search_advanced_exa` when you need date windows, domain filters, freshness bounds, or subpages, and `mcp__exa__web_search_exa` for single-angle semantic discovery (with a natural-language `query` and an explicit `objective` stating what to rank first, what to exclude, and what facts to pull). Read the strongest primary hits with `fetch_content`.
+- **Wide prior-art sweeps, multi-entity list building, or structured enrichment across many sources.** Load `mcp__exa__agent_run` via `tool_search` and pass the full brief (question, scope, criteria, required evidence, and `outputSchema` when structured). Pass `effort` explicitly rather than using the schema's `low` default: `medium` ($0.10) for standard sweeps, `high` ($0.50) or `xhigh` ($1.00) for thorough prior-art sweeps with strict citations, `auto` (metered, $5 default cap) for open-ended list building, and `ultra` ($20 cap) only for exhaustive sweeps. Set `budget.maxCostDollars` on metered runs. Reserve `agent_run` for work that justifies `medium` or above; use direct search for narrower checks. Treat `agent_run` output as leads and verify decision-driving or time-sensitive claims on the primary page.
 - **Cross-engine check or quick lookup.** Use `web_search`. On non-OpenAI models `web_search` already calls basic Exa, so set an explicit alternate provider when cross-engine diversity matters.
 - **Disputed, surprising, or decision-critical claims.** Verify with `source_check` (`fetchContent: true`) or direct primary-source reads.
 
@@ -29,9 +28,7 @@ Tool schemas carry parameter names; these are the non-obvious rules they omit or
 - **`mcp__exa__web_search_advanced_exa` payload cap.** Always enable highlights (`enableHighlights: true`) and bound `highlightsMaxCharacters` (`1500` to `3000`). Leaving text, highlights, and summary all unset returns full page text (140k+ chars in live tests). Add `textMaxCharacters` only when full page structure is required.
 - **Legacy search filters.** Describe the target page type in the query ("peer-reviewed papers", "10-K filings") instead of using legacy `category` filters. Use `startPublishedDate`/`endPublishedDate` for publication dates and `maxAgeHours` (`0` for live, positive integer hours for bounded cache) for freshness.
 - **Primary-source boost.** For questions settled by an official page (regulations, filings, clinical guidelines, agency stats), start the query with `Prefer a specific primary or official answer page.` Omit that prefix on how-to, product, local, or quick-fact queries.
-- **`mcp__exa__agent_run` effort and cost.** The schema defaults to `low`; choose deliberately: `low` ($0.025) for narrow checks, `medium` ($0.10) as the default for standard research, `high` ($0.50) or `xhigh` ($1.00) for thorough prior-art sweeps with strict citations, `auto` (metered, $5 default cap) for open-ended list building, and `ultra` ($20 cap) only for exhaustive sweeps. Set `budget.maxCostDollars` on metered runs.
-- **Exa Connect (`dataSources`).** Attaching a partner makes it optional; name that partner's expected data explicitly in `query` or `outputSchema` so the agent calls it. `polymarket` and `macrobond` are free; other partners add per-call or per-credit fees.
-- **Verify agent output.** Treat `agent_run` findings and field-level grounding as leads; verify decision-driving or time-sensitive claims against the underlying primary page.
+- **Exa Connect (`dataSources`).** Attaching a partner on `agent_run` makes it optional; name that partner's expected data explicitly in `query` or `outputSchema` so the agent calls it. `polymarket` and `macrobond` are free; other partners add per-call or per-credit fees.
 
 ## Evidence and completion
 
