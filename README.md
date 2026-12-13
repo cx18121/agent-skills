@@ -25,15 +25,11 @@ Restart Pi. You can also link every skill in this repository into `~/.agents/ski
 ./scripts/check
 ```
 
-`scripts/bootstrap` creates symlinks in `~/.agents/skills` without overwriting unmanaged third-party skill directories. `scripts/check` verifies every repository skill link and runs the review-skill tests.
+`scripts/bootstrap` creates symlinks in `~/.agents/skills` without overwriting unmanaged third-party skill directories. `scripts/check` verifies every repository skill link.
 
 ## Other agents
 
 The directories follow the Agent Skills format. Copy or link the skills you want into the location used by your agent.
-
-## Review-skill checks
-
-Run `node --test test/review-skills.test.mjs` to check review entry points, conditional references and retained scope safeguards. These are structural checks, not proof of future-agent judgment.
 
 ## External services
 

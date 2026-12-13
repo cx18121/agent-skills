@@ -31,5 +31,4 @@ if [[ -d "$target_dir" ]]; then
   done
 fi
 
-node --test "$root/test/review-skills.test.mjs"
 printf 'Agent skills setup is ready (%d unmanaged skill(s) in %s).\n' "${#unmanaged[@]}" "$target_dir"

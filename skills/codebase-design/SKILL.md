@@ -1,6 +1,6 @@
 ---
 name: codebase-design
-description: Shared vocabulary for designing deep modules. Use when the user wants to design or improve a module's interface, find deepening opportunities, decide where a seam goes, make code more testable or AI-navigable, or when another skill needs the deep-module vocabulary.
+description: Deep-module design vocabulary. Use when designing module interfaces, choosing seams, or refactoring shallow layers.
 ---
 
 # Codebase Design
@@ -21,27 +21,22 @@ Use these terms when they sharpen a design distinction. Existing project languag
 
 ## Principles
 
-- **Depth belongs to the interface.** Internals may be composed of small, mockable parts behind private seams without leaking them to callers.
+- **Depth belongs to the interface.** Internals may be composed of small, composable parts behind private seams without leaking them to callers.
+- **Boundary discipline.** Parse untyped external data at the seam into domain types that make illegal states unrepresentable, then trust those types inside.
 - **Run the deletion test.** Imagine deleting the module. If complexity vanishes, it was a shallow pass-through. If complexity reappears across N callers, it earns its keep.
 - **The interface is the test surface.** Callers and tests cross the same seam. Needing to reach past the interface to test internals signals the wrong shape.
 - **Variation earns a seam.** Introduce an abstraction when callers need a stable contract, tests need a real replacement point, or more than one real adapter exists. Never build a seam for a hypothetical future adapter.
 
 ## Designing for testability
 
-1. **Accept dependencies instead of constructing them inside.** Pass gateways, clocks, or clients through the interface.
+1. **Inject only real substitution points.** Pass external or non-deterministic dependencies (gateways, clocks, clients) through the interface only when callers or tests genuinely need to swap them, not as speculative DI bags.
 2. **Return values instead of mutating shared state.** Pure results simplify both callers and assertions.
 3. **Keep the surface small.** Fewer methods and parameters mean simpler callers and fewer brittle tests.
 
 ## Finding and comparing design work
 
-Start from real pain rather than architecture ceremony. Look for policy repeated across callers, shallow pass-throughs, orchestration files owning unrelated decisions, changes scattering across files, and tests poking internals. Rank candidates by caller burden removed and knowledge localized, using real call sites, defects, and change history as evidence.
+Start from real pain rather than architecture ceremony: policy repeated across callers, shallow pass-throughs, orchestration files owning unrelated decisions, changes scattering across files, and tests poking internals. Rank candidates by caller burden removed and knowledge localized, using real call sites, defects, and change history as evidence.
 
-Match design effort to uncertainty and reversal cost:
-
-- **Clear, local design.** Inspect actual callers and tests, then recommend directly.
-- **Meaningful interface choice.** Compare materially different interfaces directly, showing realistic caller usage, invariants, and concrete tradeoffs rather than naming variations.
-- **Costly choice with unresolved assumptions.** Use independent designers only when distinct exploration could expose a hidden assumption or change the recommendation, giving each the same caller needs with different plausible approaches.
-
-Judge alternatives by caller burden, correctness, change locality, testability, and migration cost. Stop when further comparison is unlikely to change the choice.
+For local choices, inspect actual callers and recommend directly. For meaningful interface choices, compare materially different shapes with realistic caller usage, invariants, and tradeoffs—judging by caller burden, correctness, change locality, testability, and migration cost—and stop once further comparison will not change the choice.
 
 For dependency categories, seam discipline, and replace-don't-layer testing, read [DEEPENING.md](DEEPENING.md).

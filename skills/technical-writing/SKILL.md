@@ -1,6 +1,7 @@
 ---
 name: technical-writing
 description: Write technical blog posts, project write-ups, and essays from source material. Use for drafting from the ground up or improving an existing piece, including its argument, structure, summaries, and prose.
+disable-model-invocation: true
 ---
 
 # Technical writing

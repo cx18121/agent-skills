@@ -28,20 +28,13 @@ A full local reproduction is best, but it is not always available. Continue from
 
 Trace the actual object, request, state transition, or timing path. Minimize the failing case when possible. Compare old and new behavior under the same input. For intermittent work, increase the reproduction rate with repeated runs, controlled timing, or recorded inputs.
 
-Record:
-
-1. Confirmed facts.
-2. Falsified explanations.
-3. Ranked open hypotheses, each with a prediction that would distinguish it.
-4. The next cheapest probe that can change the ranking.
-
-Do not present a plausible historical diff as the cause until the exact failure or direct instrumentation connects it to the outcome.
+Rank open hypotheses by the cheapest probe that distinguishes them. If two fixes sharing an assumption fail, write that premise down and test it directly before trying another fix. Do not present a plausible historical diff as the cause until the exact failure or direct instrumentation connects it to the outcome.
 
 ## Probe and repair
 
 Change one variable at a time. Place instrumentation only where it separates live hypotheses. Tag temporary logs so one search removes them later. For performance work, measure before and after under the same conditions.
 
-Fix the owning boundary rather than masking the symptom. When the request includes a repair, add a regression test only when there is a correct seam and the changed behavior is application behavior. Follow project rules for operational logging, telemetry, and one-off support changes.
+Fix the owning boundary rather than masking the symptom.
 
 ## Prove the result
 
@@ -52,4 +45,4 @@ Before finishing:
 1. Remove temporary instrumentation and throwaway harnesses.
 2. State the confirmed cause, or label the best remaining explanation as a hypothesis.
 3. Report the original outcome, the verification result, and any untested boundary.
-4. Record a structural prevention only when the evidence supports one.
+4. When a bug class can recur, propose a deterministic prevention (type, invariant, or lint rule) rather than a prose note.

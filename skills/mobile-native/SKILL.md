@@ -1,6 +1,7 @@
 ---
 name: mobile-native
 description: Use when building or reviewing mobile web apps, PWAs, sheets, carousels, full-screen layouts, or touch UI, especially viewport, safe-area, scrolling, input, and browser quirks. Use animate for motion. Excludes React Native.
+disable-model-invocation: true
 ---
 
 # Feeling Native On Mobile

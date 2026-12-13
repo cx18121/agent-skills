@@ -36,7 +36,6 @@ Put the whole description inside a fold, so Charlie can add his own opening abov
 Inside the fold, the opening has no heading. Add more only when it helps the reviewer:
 
 - A bullet per change when there are several, each starting with what it touches.
-- **Review notes:** a few one-line bullets at most, each something the reviewer must do or decide, or would otherwise miss: a release order, a risk the diff hides, an alternative they would propose that was ruled out, or a question for them.
 - **Verification:** one line for the manual check that matters most, and one for the most important thing left unchecked. CI shows the automated tests.
 
 Before posting, reread the draft as the reviewer and name, for each line, the judgment it helps them make. Cut every line that helps with none.
@@ -77,9 +76,6 @@ Merchants who want the same widget in a second place, such as a product page and
   ![Duplicate button on a widget card in the widget list](./after.png)
 - **Chat:** the agent can list, read, create and copy widgets, and keeps editing the copy after making it.
 - The session class rename is mechanical.
-
-**Review notes**
-- A copy gets its own style scope, so editing it never changes the original on the storefront.
 
 **Verification**
 - On a dev store, the agent copied a product page bar into the cart drawer, shortened its text and placed it above the checkout button.
