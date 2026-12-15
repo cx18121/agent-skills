@@ -1,6 +1,6 @@
 ---
 name: maintainability-review
-description: Read-only review for avoidable complexity or structural maintainability risk. Use for simplification or strict review, not ordinary implementation.
+description: Read-only review for avoidable complexity, overengineering, or structural maintainability risk. Use when simplifying, refactoring, or auditing code for what can be removed.
 license: MIT
 metadata:
   source: adapted from ponytail-review (github.com/DietrichGebert/ponytail)
