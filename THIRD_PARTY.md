@@ -38,4 +38,10 @@ The `teach-me` skill is adapted from `socratic-tutor` in [janestreet/agent_skill
 
 See `skills/teach-me/LICENSE`.
 
+## Cursor pstack
+
+The `create-verification-skill` and `maintain-verification-skill` skills are adapted from `pstack` in [cursor/plugins](https://github.com/cursor/plugins/tree/main/pstack), copyright 2026 Lauren Tan, under the MIT License.
+
+See `skills/create-verification-skill/LICENSE` and `skills/maintain-verification-skill/LICENSE`.
+
 Third-party product and project names are used only to identify their sources.
