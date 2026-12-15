@@ -1,6 +1,6 @@
 ---
 name: arena
-description: Spawn N parallel candidates across models on the same task, pick the strongest base against a rubric, and graft the best ideas from losing candidates into it. Use for /arena or non-trivial designs where one attempt could lock in the wrong shape.
+description: Run parallel candidates across models on one task, pick the strongest base, and graft in the best ideas from the rest.
 disable-model-invocation: true
 ---
 

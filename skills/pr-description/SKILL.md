@@ -1,6 +1,6 @@
 ---
 name: pr-description
-description: Write or edit a pull request title and description. Use before `gh pr create` or `gh pr edit`, when asked to write, fix or shorten a PR description, or when adding screenshots or diagrams to a PR.
+description: Write, edit, or shorten a PR title and description, add PR screenshots or diagrams, or run `gh pr create` / `gh pr edit`.
 ---
 
 # PR descriptions

@@ -1,6 +1,6 @@
 ---
 name: show-me
-description: Help the user understand the current topic visually with concise diagrams, code-shape sketches, and focused HTML artifacts.
+description: Explain the current topic visually with diagrams, code sketches, or focused HTML artifacts.
 disable-model-invocation: true
 ---
 

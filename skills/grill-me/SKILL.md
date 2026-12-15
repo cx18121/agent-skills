@@ -1,6 +1,6 @@
 ---
 name: grill-me
-description: Grill the user relentlessly about a plan, decision, or idea. Use when the user wants to stress-test their thinking, or uses any 'grill' trigger phrases.
+description: Grill the user relentlessly to stress-test a plan, decision, or idea.
 ---
 
 Interview the user relentlessly until you reach a shared understanding. Challenge whether the feature, layer, or abstraction is needed at all before drilling into implementation details, and press on contradictions and consequential assumptions. Map this as a **design tree**: every decision branches into the decisions that hang off it. Focus on questions whose answers could materially change the outcome.

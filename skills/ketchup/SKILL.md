@@ -1,6 +1,6 @@
 ---
 name: ketchup
-description: Catch the user up on what changed in this chat since their last message, in plain words and small visuals. List every item waiting on them with what they need to decide it from the reply alone. Use for /ketchup.
+description: Summarize what changed since your last message and list every decision waiting on you.
 disable-model-invocation: true
 ---
 

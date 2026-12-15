@@ -1,6 +1,6 @@
 ---
 name: emil-design-eng
-description: Emil Kowalski's technique reference for component behavior, CSS transforms, clip-path, gestures, and animation performance. Use when building or reviewing interactive UI details.
+description: Technique reference for interactive UI details — component behavior, CSS transforms, clip-path, gestures, and animation performance.
 disable-model-invocation: true
 ---
 

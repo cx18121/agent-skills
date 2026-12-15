@@ -1,6 +1,6 @@
 ---
 name: correct
-description: Find recurring agent mistakes in a repo and eliminate each class at the highest deterministic level (architecture, types, lints whose errors name the fix, or behavioral checks), proving each check fails on a real past mistake. Use for /correct.
+description: Find recurring agent mistakes in a repo and eliminate each class with a deterministic check proven on a past failure.
 disable-model-invocation: true
 ---
 

@@ -1,6 +1,6 @@
 ---
 name: reframe
-description: Teach the expert words for what you are building, borrow words from neighboring fields that solved the same problem, then rewrite your description with them. Use for /reframe.
+description: Teach the expert vocabulary for what you're building, borrow terms from neighboring fields, and rewrite your description.
 disable-model-invocation: true
 ---
 

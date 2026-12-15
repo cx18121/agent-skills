@@ -1,6 +1,6 @@
 ---
 name: diagnosing-bugs
-description: Reproduction signals, chronology, and hypothesis testing for hard, elusive, or intermittent bugs. Use when a diagnosis needs stronger evidence than ordinary debugging provides.
+description: Diagnose hard, elusive, or intermittent bugs when ordinary debugging lacks enough evidence.
 ---
 
 # Diagnosing Bugs

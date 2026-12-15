@@ -1,6 +1,6 @@
 ---
 name: herdr
-description: Use only when the user explicitly mentions Herdr or requests its pane, tab, workspace, command, or agent controls. Requires HERDR_ENV=1. Not for generic terminal, delegation, or parallel work.
+description: Control Herdr panes, tabs, workspaces, commands, and agents (requires HERDR_ENV=1).
 disable-model-invocation: true
 ---
 

@@ -1,6 +1,6 @@
 ---
 name: read-the-damn-docs
-description: Read authoritative docs for third-party libraries, frameworks, SDKs, APIs, CLIs, providers, and version-sensitive behavior. Also use for consequential auth, security, billing, data, migration, deployment, compliance, or privacy claims.
+description: Read authoritative docs for third-party libraries, APIs, CLIs, providers, and version-sensitive behavior, or for consequential auth, security, billing, migration, deployment, or compliance claims.
 ---
 
 # Read The Damn Docs

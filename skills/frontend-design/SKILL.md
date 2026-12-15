@@ -1,6 +1,6 @@
 ---
 name: frontend-design
-description: Guidance for distinctive, intentional visual and interaction design when building new UI or reshaping an existing one. Covers aesthetic direction, typography, structural hierarchy, interaction craft, and UI copy.
+description: Distinctive visual and interaction design when building new UI or reshaping an existing one.
 ---
 
 # Frontend Design
