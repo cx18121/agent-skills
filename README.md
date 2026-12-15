@@ -27,15 +27,6 @@ Restart Pi. You can also link every skill in this repository into `~/.agents/ski
 
 `scripts/bootstrap` creates symlinks in `~/.agents/skills` without overwriting unmanaged third-party skill directories. `scripts/check` verifies every repository skill link.
 
-## Other agents
-
-The directories follow the Agent Skills format. Copy or link the skills you want into the location used by your agent.
-
-## External services
-
-No credentials are stored in this repository. Skills that use external services read credentials from environment variables such as `OPENAI_API_KEY`.
-
-
 ## Licenses
 
 Original work in this repository is available under the MIT License. Several skills include work from other projects under their own licenses. See [THIRD_PARTY.md](THIRD_PARTY.md) and the license files inside those skill directories.
