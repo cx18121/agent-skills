@@ -1,0 +1,338 @@
+/* Shared document aesthetic: Apple/Craft Minimal × Modern Dev Docs */
+*, *::before, *::after { box-sizing: border-box; }
+
+:root {
+  --bg: #FFFFFF;
+  --surface: #F7F8FA;
+  --ink: #18181B;
+  --ink-muted: #52525B;
+  --ink-faint: #8E8E93;
+  --border: #E4E4E7;
+  --border-strong: #D4D4D8;
+  --accent: #2563EB;
+  --accent-soft: #EFF6FF;
+  --accent-2: #0F766E;
+  --accent-3: #B45309;
+  --font-display: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Inter", "Segoe UI", sans-serif;
+  --font-body: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Inter", "Segoe UI", sans-serif;
+  --font-math: "Charter", "STIX Two Text", "Georgia", serif;
+  --font-mono: "SF Mono", "JetBrains Mono", ui-monospace, monospace;
+  --radius: 8px;
+}
+
+html { background: var(--bg); color: var(--ink); scroll-behavior: smooth; scrollbar-gutter: stable; }
+body {
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.68;
+  -webkit-font-smoothing: antialiased;
+}
+::selection { background: var(--accent-soft); color: var(--ink); }
+
+/* Centered single-column default (balanced whitespace) */
+.page {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 64px 28px 104px;
+}
+
+/* Optional quiet sticky TOC in left gutter on wide screens (>= 1180px, for >= 4 sections) */
+.toc {
+  position: fixed;
+  top: 68px;
+  left: max(24px, calc(50% - 560px));
+  width: 185px;
+  font-size: 13px;
+  line-height: 1.45;
+  color: var(--ink-faint);
+}
+.toc a {
+  display: block;
+  color: inherit;
+  text-decoration: none;
+  padding: 4px 0 4px 10px;
+  border-left: 1.5px solid transparent;
+  transition: color 0.12s ease, border-color 0.12s ease;
+}
+.toc a:hover, .toc a.active {
+  color: var(--ink);
+  border-left-color: var(--accent);
+}
+@media (max-width: 1179px) { .toc { display: none; } }
+
+/* Quiet utility controls (e.g. Expand all / Collapse all) */
+.doc-tools {
+  display: flex;
+  justify-content: flex-end;
+  gap: 14px;
+  margin: -18px 0 28px;
+  font-size: 13px;
+}
+.doc-tools button {
+  background: none;
+  border: none;
+  padding: 0;
+  font: inherit;
+  color: var(--ink-faint);
+  cursor: pointer;
+  min-width: 84px;
+  text-align: right;
+}
+.doc-tools button:hover { color: var(--ink); }
+
+/* Typography */
+h1 {
+  font-family: var(--font-display);
+  font-size: clamp(28px, 4vw, 36px);
+  line-height: 1.15;
+  letter-spacing: -0.025em;
+  font-weight: 700;
+  text-wrap: balance;
+  margin: 0 0 12px;
+}
+.subtitle {
+  font-size: 17.5px;
+  line-height: 1.55;
+  color: var(--ink-muted);
+  text-wrap: pretty;
+  margin: 0 0 36px;
+}
+h2 {
+  font-family: var(--font-display);
+  font-size: 21px;
+  line-height: 1.28;
+  letter-spacing: -0.02em;
+  font-weight: 700;
+  text-wrap: balance;
+  scroll-margin-top: 28px;
+  margin: 52px 0 14px;
+}
+h3 {
+  font-family: var(--font-display);
+  font-size: 16.5px;
+  line-height: 1.35;
+  letter-spacing: -0.01em;
+  font-weight: 600;
+  margin: 30px 0 10px;
+}
+p { margin: 0 0 16px; text-wrap: pretty; }
+ul, ol { margin: 0 0 18px; padding-left: 22px; }
+li { margin-bottom: 7px; }
+strong { font-weight: 600; }
+
+/* Inline & display math (no gray code pills) */
+.math {
+  font-family: var(--font-math);
+  font-size: 1.04em;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.eq-block {
+  margin: 28px 0;
+  padding: 6px 0;
+  text-align: center;
+}
+.eq-math {
+  font-family: var(--font-math);
+  font-size: 21px;
+  letter-spacing: 0.01em;
+  margin-bottom: 8px;
+}
+.eq-legend {
+  display: flex;
+  justify-content: center;
+  gap: 18px;
+  flex-wrap: wrap;
+  font-size: 13.5px;
+  color: var(--ink-muted);
+}
+.tok-1 { color: var(--accent); font-weight: 600; }
+.tok-2 { color: var(--accent-2); font-weight: 600; }
+.tok-3 { color: var(--accent-3); font-weight: 600; }
+
+/* Callout — use sparingly (at most 1 per major section) */
+.callout {
+  background: var(--surface);
+  border-left: 2.5px solid var(--accent);
+  border-radius: 0 var(--radius) var(--radius) 0;
+  padding: 14px 18px;
+  margin: 24px 0;
+}
+.callout p:last-child { margin-bottom: 0; }
+
+/* Worked example — quiet left rule, no card box or loud badge */
+.worked {
+  border-left: 2px solid var(--border-strong);
+  padding: 2px 0 2px 20px;
+  margin: 26px 0;
+}
+.worked-label {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ink-muted);
+  margin-bottom: 6px;
+}
+.worked p:last-child, .worked ol:last-child { margin-bottom: 0; }
+
+/* Figures & targeted interactive controls */
+figure, .interactive {
+  margin: 30px 0;
+  padding: 20px 22px 18px;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+figcaption {
+  font-size: 13.5px;
+  color: var(--ink-muted);
+  margin-top: 14px;
+  line-height: 1.5;
+}
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px 24px;
+  align-items: center;
+  margin-bottom: 16px;
+  font-size: 13.5px;
+  color: var(--ink-muted);
+}
+.controls label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-variant-numeric: tabular-nums;
+}
+.controls input[type="range"] {
+  accent-color: var(--accent);
+  width: 120px;
+  cursor: pointer;
+}
+.controls button {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  color: var(--ink);
+  border-radius: 6px;
+  padding: 4px 10px;
+  font: inherit;
+  font-size: 13px;
+  cursor: pointer;
+}
+.controls button:hover { border-color: var(--border-strong); }
+.controls button:disabled { opacity: 0.4; cursor: default; }
+.readout {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+  padding-top: 12px;
+  border-top: 1px solid var(--border);
+}
+.readout b { color: var(--ink); font-weight: 600; }
+
+/* Collapsible recall & tertiary details — light divider rows */
+details.recall, details.aside {
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  padding: 13px 0;
+  margin: 22px 0;
+}
+details.recall + details.recall,
+details.aside + details.aside,
+details.recall + details.aside,
+details.aside + details.recall {
+  border-top: none;
+  margin-top: -22px;
+}
+details.recall summary, details.aside summary {
+  cursor: pointer;
+  font-weight: 500;
+  color: var(--ink);
+  list-style: none;
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 16px;
+}
+details.recall summary::-webkit-details-marker,
+details.aside summary::-webkit-details-marker { display: none; }
+details.recall summary::after {
+  content: "Show answer";
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--accent);
+  flex-shrink: 0;
+  min-width: 88px;
+  text-align: right;
+}
+details.recall[open] summary::after { content: "Hide"; }
+details.aside summary { color: var(--ink-muted); font-size: 14.5px; }
+details.aside summary::after {
+  content: "Details";
+  font-size: 13px;
+  color: var(--ink-faint);
+  flex-shrink: 0;
+  min-width: 88px;
+  text-align: right;
+}
+details.aside[open] summary::after { content: "Hide"; }
+.recall-body {
+  margin-top: 12px;
+  color: var(--ink-muted);
+  font-size: 15px;
+}
+.recall-body p:last-child { margin-bottom: 0; }
+
+/* Tables */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 26px 0;
+  font-size: 14.5px;
+  font-variant-numeric: tabular-nums;
+}
+th {
+  text-align: left;
+  font-weight: 600;
+  padding: 9px 16px 9px 0;
+  border-bottom: 1.5px solid var(--ink);
+  color: var(--ink);
+}
+td {
+  padding: 10px 16px 10px 0;
+  border-bottom: 1px solid var(--border);
+  vertical-align: top;
+}
+th:first-child, td:first-child { min-width: 150px; }
+
+/* Code — reserve strictly for literal code/identifiers, never arithmetic */
+code {
+  font-family: var(--font-mono);
+  font-size: 0.86em;
+  background: var(--surface);
+  padding: 1.5px 5px;
+  border-radius: 4px;
+}
+pre {
+  background: var(--surface);
+  border-radius: var(--radius);
+  padding: 14px 18px;
+  overflow-x: auto;
+  font-size: 13.5px;
+  line-height: 1.55;
+  margin: 22px 0;
+}
+pre code { background: none; padding: 0; }
+
+/* Print / PDF export */
+@page { margin: 0.75in; }
+@media print {
+  html, body { background: #FFFFFF !important; color: #111111 !important; font-size: 10.5pt; }
+  .page { padding: 0; max-width: 100%; }
+  .toc, .doc-tools, .controls { display: none !important; }
+  details.recall summary::after, details.aside summary::after { content: none !important; }
+  .callout, .worked, .eq-block, figure, .interactive, details.recall, details.aside, pre { break-inside: avoid; }
+  h2, h3 { break-after: avoid; }
+}
