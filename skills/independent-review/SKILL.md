@@ -33,6 +33,6 @@ Use the model policy in the prompt. Pick a reviewer from a different model famil
 
 ## Use the result
 
-A finding names a concrete broken outcome, a mismatch with the intended experience, or an assumption that could change the decision, with its source and consequence. Verify findings yourself, read the load-bearing source before acting, and resolve the ones that matter. A review request authorizes proposals. Fixes need authorized work.
+A finding names a concrete broken outcome, a mismatch with the intended experience, or an assumption that could change the decision, with its source and consequence. For code and change reviews, prefer findings backed by a runnable reproduction (exact command and failing output against the real code) over speculative reads, and drop style, naming, or unverified hypotheticals. Verify findings yourself—rerunning any reported repro command—read the load-bearing source before acting, and resolve the ones that matter. A review request authorizes proposals. Fixes need authorized work.
 
 Continue independent work while the child runs. Resolve the review before the action it informs, and report what survived, including a clean verdict.

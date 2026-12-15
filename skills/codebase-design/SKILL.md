@@ -37,6 +37,6 @@ Use these terms when they sharpen a design distinction. Existing project languag
 
 Start from real pain rather than architecture ceremony: policy repeated across callers, shallow pass-throughs, orchestration files owning unrelated decisions, changes scattering across files, and tests poking internals. Rank candidates by caller burden removed and knowledge localized, using real call sites, defects, and change history as evidence.
 
-For local choices, inspect actual callers and recommend directly. For meaningful interface choices, compare materially different shapes with realistic caller usage, invariants, and tradeoffs—judging by caller burden, correctness, change locality, testability, and migration cost—and stop once further comparison will not change the choice.
+For local choices, inspect actual callers and recommend directly. For meaningful interface choices, compare materially different shapes with realistic caller usage, invariants, and tradeoffs—preferring the shape where each piece of state has one owner, each task has one way to do it, and callers need to know least—and stop once further comparison will not change the choice.
 
 For dependency categories, seam discipline, and replace-don't-layer testing, read [DEEPENING.md](DEEPENING.md).

@@ -5,27 +5,24 @@ description: Revise prose for clarity, or draft a document in Charlie's plain st
 
 # Plain writing
 
-Apply the Writing section of `~/.pi/agent/AGENTS.md`. Read that file if it is not already loaded. This shared baseline applies in Pi, Codex, and Claude. This skill adds a focused editing pass.
+Write clear, unambiguous prose that preserves the author's voice and technical precision.
 
-## Revise
+When a draft may be machine-written or reads as generated, read [references/ai-tells.md](references/ai-tells.md) first and strip those patterns before finishing.
 
-When the draft may have been machine-written, or the user says it reads as generated, read [references/ai-tells.md](references/ai-tells.md) first and check the text against its pattern list before editing.
+## Rules
 
+1. **Preserve facts and uncertainty.** Keep measurements, attributions, limits, and claim status intact. Never turn an estimate into a measured result or a suggestion into a decision.
+2. **Match the register.** Plain means clear, not casual. Keep docs, READMEs, and articles technical, and retain every specific a reader acts on (real symbol, file, flag, and command names—never synonyms).
+3. **Write about the subject.** Keep verification notes, caveats, and status updates in your reply to Charlie, never in reader-facing text.
+4. **One thought per sentence.** Split cramped sentences while keeping explanations complete. Vary sentence length so prose reads naturally.
+5. **Remove ambiguity.** Name the actor doing the work. Make every `it`, `they`, and `this` point to one obvious antecedent. Call each concept by one name everywhere, define unfamiliar terms on first use, and break up long noun strings.
+6. **Clean punctuation.** Lead with the answer. In prose, use periods instead of em or en dashes, semicolons, or colons joining clauses. Write ranges with `to`. Preserve code, URLs, exact quotations, and useful lists.
+7. **Cut padding.** Remove empty emphasis, repeated explanations, and lists padded to three items for rhythm.
 
-1. Preserve the facts, uncertainty, and intended meaning. Do not turn an estimate into a measured result or a suggestion into a decision.
-2. Keep the register the document needs. Plain means clear, not casual: docs, READMEs, and articles stay neutral and technical, and a revision keeps the author's own voice. Keep every technical specific a reader would act on, such as names, numbers, mechanisms, and limits.
-3. Write about the subject. Notes about how you checked, what you verified, or the work's status belong in your report to Charlie, not in reader-facing text.
-4. Give each sentence one main point. Split cramped sentences, but keep the explanation complete. Shorter is useful only when the reader still understands the claim.
-5. Name the person or tool doing the work. Explain necessary technical terms on first use. Replace invented compounds with ordinary phrasing.
-6. Remove empty emphasis and repeated explanations. Use one example when it helps. Do not pad lists to three items for rhythm.
-7. Read the result as a newcomer. Check that each clause adds needed information and that causes, contrasts, and exceptions remain clear.
+Done when a newcomer can read every sentence once without re-reading for what a pronoun refers to, what is verified versus assumed, or why a clause is there.
 
 ## Example
 
-Before
+Before: The feature index is like a card catalog that the optimizer can flip through.
 
-The feature index is like a card catalog that the optimizer can flip through.
-
-After
-
-The feature index is a list of named features. The optimizer can look up which feature matches a request.
+After: The feature index is a list of named features. The optimizer can look up which feature matches a request.
